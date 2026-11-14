@@ -73,22 +73,21 @@ button {
 	width: 34px;
 	height: 34px;
 	padding: 0;
-	border: 1px solid var(--line);
+	border: 0;
 	border-radius: 6px;
-	background: transparent;
+	background: var(--surface);
 	color: var(--muted);
 	cursor: pointer;
-	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+	transition: background-color .15s ease, color .15s ease;
 }
 
 .icon-button:hover {
 	background: var(--hover);
-	border-color: #404149;
 	color: var(--text);
 }
 
 .icon-button.enabled {
-	border-color: var(--green);
+	background: #1b2a22;
 	color: var(--green);
 }
 
