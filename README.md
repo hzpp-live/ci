@@ -17,10 +17,10 @@ GITHUB_APP_INSTALLATION_ID=12345678
 GITHUB_APP_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\nreplace_me\n-----END PRIVATE KEY-----
 GITHUB_WEBHOOK_SECRET=your_webhook_secret
 DASHBOARD_ACCESS_SECRET=another_long_random_secret
-REPOSITORIES_JSON=[{"repo":"owner/private-repository","name":"Display name"}]
+REPOSITORIES_JSON=[{"repo":"owner/repository-a","name":"Web platform"},{"repo":"owner/repository-b","name":"Web platform"}]
 ```
 
-`REPOSITORIES_JSON` must be a JSON array. The repository path is used only by the server for GitHub requests. It is not returned to the browser.
+`REPOSITORIES_JSON` must be a JSON array. Entries with the same `name` appear under one dashboard section. The repository path is used only by the server for GitHub requests and is not returned to the browser.
 
 ## Create the GitHub App
 

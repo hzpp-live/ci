@@ -21,9 +21,10 @@ export type WorkflowState = {
 	updatedAt: string;
 	runUrl: string;
 	progress: number | null;
+	groupName: string;
 };
 
-export type PublicWorkflowState = Omit<WorkflowState, 'repo' | 'runUrl'> & {
+export type PublicWorkflowState = Omit<WorkflowState, 'repo' | 'runUrl' | 'groupName'> & {
 	repositoryId: string;
 	runUrl?: string;
 };
@@ -164,6 +165,7 @@ export async function refreshState() {
 					updatedAt: run.updated_at,
 					runUrl: run.html_url,
 					progress,
+					groupName: configuredRepo.name,
 				});
 			}
 		}
@@ -293,7 +295,7 @@ function publicState(state: InternalState, includeRunUrls: boolean) {
 			id: workflow.id,
 			name: workflow.name,
 			path: workflow.path,
-			repositoryId: repositoryId(workflow.repo),
+			repositoryId: repositoryId(workflow.groupName),
 			status: workflow.status,
 			conclusion: workflow.conclusion,
 			branch: workflow.branch,
@@ -304,12 +306,12 @@ function publicState(state: InternalState, includeRunUrls: boolean) {
 		}),
 	);
 
-	const repositories: PublicRepositoryState[] = state.repositories.map(
-		(repository) => ({
-			id: repositoryId(repository.repo),
+	const repositories = [...new Map(
+		state.repositories.map((repository) => [repository.name, {
+			id: repositoryId(repository.name),
 			name: repository.name,
-		}),
-	);
+		}]),
+	).values()];
 
 	return {
 		workflows: publicWorkflows,
